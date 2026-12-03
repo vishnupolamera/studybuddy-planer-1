@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyBuddy Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">✦</span><div><h1>StudyBuddy</h1><small>Your study space</small></div></div>
+    <div class="date" id="today"></div>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div><p class="eyebrow">YOUR PERSONAL STUDY PLANNER</p><h2>Make today count<span>.</span></h2>
+      <p class="subtext">Plan your work, track your progress, and reach your goals one step at a time.</p></div>
+      <div class="welcome-mark">📚</div>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card"><span class="stat-icon purple">▤</span><div><p>Total tasks</p><strong id="totalTasks">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon green">✓</span><div><p>Completed</p><strong id="completedTasks">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon orange">◷</span><div><p>Pending</p><strong id="pendingTasks">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon blue">％</span><div><p>Progress</p><strong id="progressText">0%</strong></div></article>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel task-panel">
+        <div class="panel-heading"><div><p class="eyebrow">STAY ORGANIZED</p><h3>My study tasks</h3></div><span class="badge" id="taskCount">0 tasks</span></div>
+        <form id="taskForm" class="task-form">
+          <input id="taskInput" type="text" placeholder="What do you need to study?" maxlength="90" required>
+          <select id="subjectInput" aria-label="Subject">
+            <option>Mathematics</option><option>Science</option><option>English</option><option>Computer Science</option><option>Social Studies</option><option>Other</option>
+          </select>
+          <input id="dateInput" type="date" aria-label="Due date" required>
+          <button type="submit">+ Add task</button>
+        </form>
+        <div class="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="pending">Pending</button><button class="filter" data-filter="completed">Completed</button></div>
+        <div id="taskList" class="task-list"><div class="empty">No tasks yet. Add your first study task above.</div></div>
+      </div>
+
+      <aside class="side-column">
+        <div class="panel progress-panel">
+          <p class="eyebrow">YOUR CONSISTENCY</p><h3>Study progress</h3>
+          <div class="progress-ring" id="progressRing"><div><strong id="ringValue">0%</strong><small>completed</small></div></div>
+          <p class="progress-caption" id="progressCaption">Every small step makes a difference.</p>
+        </div>
+        <div class="panel tip-panel"><span class="tip-icon">💡</span><p class="eyebrow">STUDY TIP</p><h3>Try the 25-minute focus method</h3><p>Study for 25 minutes, then take a 5-minute break. Repeat to stay focused.</p></div>
+      </aside>
+    </section>
+    <footer>Made for better learning · StudyBuddy Planner</footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>
